@@ -1,5 +1,3 @@
-![https://adriancs.com/wp-content/uploads/2025/07/pietro-mattia-zXqizKxnbBU-unsplash-2.jpg](https://adriancs.com/wp-content/uploads/2025/07/pietro-mattia-zXqizKxnbBU-unsplash-2.jpg)
-
 # Performance Benchmark (MySqlBackup.NET, MySqlDump, MySQL.EXE)
 
 ## Date: December 27, 2026 - Based on v2.7.1 (.NET 10.0 & .NET Framework 4.8)
@@ -101,16 +99,3 @@ MySqlBackup.NET [.NET 4.8]  (Single Thread) | ███████████�
        mb.ExportToFile(@"D:\backup.sql");
    }
    ```
-
----
-
-### Choosing Between `MySqlBackup.NET` and `mysqldump.exe`
-
-- **Use `MySqlBackup.NET.MySqlConnector` (v2.7.1+) on `.NET 8 / 9 / 10`:** Faster than `mysqldump.exe` on export, zero external binary dependencies, full programmatic control (streaming to memory/zip/cloud, progress events, cancellation), and works in restricted hosting environments.
-- **Use `mysqldump.exe` / `mysql.exe`:** Better suited when running on legacy `.NET Framework 4.8` against complex multi-type schemas, when you need MySQL-native DBA/replication flags (`--source-data`, GTID coordinates), or for standalone shell/cron scripts outside `.NET`.
-
----
-
-_For historical reference (July 2025 v2.6 / v2.7 import tests and September 2021 v2.3.5 tests), see the previous sections below or the wiki history._
-
-_Feature image credit: Photo by [Pietro Mattia](https://unsplash.com/@pietromattia?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash) on [Unsplash](https://unsplash.com/photos/a-group-of-men-riding-on-the-backs-of-horses-zXqizKxnbBU?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash)_
