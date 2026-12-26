@@ -172,3 +172,5 @@ MySqlBackup.NET is released under [The Unlicense](https://github.com/MySqlBackup
 ---
 
 Explore more on [GitHub](https://github.com/MySqlBackupNET/MySqlBackup.Net)!
+
+You're welcome! and don't forget to check out the new project ;) [MySqlBackup.NET.RawBytes](https://github.com/MySqlBackupNET/MySqlBackup.NET.RawBytes)
