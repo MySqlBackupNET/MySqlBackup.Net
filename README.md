@@ -5,7 +5,7 @@
 *Latest Release: v2.7.1 (May 11, 2026)*  
 [Change Log](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Change-Log)
 
-We are attempting to build a new successor, a total different strategy and architecture, bypassing .NET objects conversertion, direct MySQL raw bytes to IO stream output, approaching MySQLDump speed and constant low memory. Please visit: [MySqlBackup.NET.RawBytes](https://github.com/MySqlBackupNET/MySqlBackup.NET.RawBytes)
+> **New Successor Project Released:** We have built a next-generation successor with a completely different architecture that speaks the MySQL wire protocol directly, bypassing ADO.NET and `.NET` object conversion to stream raw MySQL bytes straight to an I/O stream. It runs **~3x faster than `mysqldump.exe`** with constant low memory and zero third-party dependencies. Visit: [MySqlBackup.NET.RawBytes](https://github.com/MySqlBackupNET/MySqlBackup.NET.RawBytes)
 
 ---
 
@@ -148,19 +148,20 @@ We aim for MySqlBackup.NET to achieve 100% SQL compliance, ensuring seamless com
 
 ## Performance Benchmark
 
-For a 416 MB database (400,000 rows, 4 tables, InnoDB) on an Intel Core i7-4770S (3.10GHz, 16GB RAM, SSD Samsung 870 Evo 500GB):
+**December 2026** (400,000 rows, 4 InnoDB tables, 46 columns covering all MySQL data types, MySQL 8.0.34 on RAM Disk, Intel Core i7-4770S @ 3.10GHz, 24GB RAM, Middle 3 of 5 runs):
 
-![graph benchmark mysqlbackup.net 2025-07-04](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/graph-benchmark-2025-07-04.png)
+| Tool / Runtime / Mode | Middle 3 Avg | Throughput | Output Size | vs `mysqldump.exe` |
+|---|---:|---:|---:|---:|
+| **[MySqlBackup.NET.RawBytes](https://github.com/MySqlBackupNET/MySqlBackup.NET.RawBytes) (.NET 10.0)** | **3.054 s** | **219.33 MB/s** | 669.81 MB | **3.13x faster** |
+| **[MySqlBackup.NET.RawBytes](https://github.com/MySqlBackupNET/MySqlBackup.NET.RawBytes) (.NET Framework 4.8)** | **3.286 s** | **203.83 MB/s** | 669.81 MB | **2.91x faster** |
+| **MySqlBackup.NET v2.7.1 (.NET 10.0, Single Thread)** | **7.708 s** | **73.76 MB/s** | 568.50 MB | **1.24x faster** |
+| **MySqlBackup.NET v2.7.1 (.NET 10.0, Parallel)** | **7.712 s** | **73.72 MB/s** | 568.50 MB | **1.24x faster** |
+| **mysqldump.exe (v8.0.34)** | **9.571 s** | 59.24 MB/s | 566.98 MB | 1.00x (Baseline) |
+| **mysqldump.exe (v8.4.13 LTS)** | **9.646 s** | 58.78 MB/s | 566.98 MB | 0.99x |
+| **MySqlBackup.NET v2.7.1 (.NET Framework 4.8, Parallel)** | **12.100 s** | 46.98 MB/s | 568.50 MB | 1.26x slower |
+| **MySqlBackup.NET v2.7.1 (.NET Framework 4.8, Single Thread)** | **17.540 s** | 32.41 MB/s | 568.50 MB | 1.83x slower |
 
-| Task         | Tool              | Avg. Time | File Size  |
-|--------------|-------------------|-----------|------------|
-| **Backup**   | MySqlBackup.NET (Parallel) | ~10.21s | 571.588 MB |
-| **Backup**   | MySqlBackup.NET (Single)   | ~15.72s | 571.588 MB |
-| **Backup**   | mysqldump.exe     | ~6.76s  | 566.976 MB |
-| **Restore**  | MySqlBackup.NET   | ~35.87s | -          |
-| **Restore**  | mysql.exe         | ~32.76s | -          |
-
-MySqlBackup.NET v2.6 offers competitive performance, especially in parallel mode, with significant improvements over previous versions. Full details: [Performance Benchmark Wiki](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlBackup.NET,-MySqlDump,-MySQL.EXE)).
+On `.NET 10.0`, MySqlBackup.NET v2.7.1 (`MySqlConnector`) now outperforms native `mysqldump.exe` by ~24%, while the new [MySqlBackup.NET.RawBytes](https://github.com/MySqlBackupNET/MySqlBackup.NET.RawBytes) project reaches ~3x `mysqldump.exe` speed on both `.NET 10.0` and `.NET Framework 4.8`. Full details: [Performance Benchmark Wiki](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlBackup.NET,-MySqlDump,-MySQL.EXE)).
 
 ---
 
