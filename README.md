@@ -169,8 +169,4 @@ On `.NET 10.0`, MySqlBackup.NET v2.7.1 (`MySqlConnector`) now outperforms native
 
 MySqlBackup.NET is released under [The Unlicense](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/LICENSE), making it free for any use.
 
----
-
-Explore more on [GitHub](https://github.com/MySqlBackupNET/MySqlBackup.Net)!
-
 You're welcome! and don't forget to check out the new project ;) [MySqlBackup.NET.RawBytes](https://github.com/MySqlBackupNET/MySqlBackup.NET.RawBytes)
